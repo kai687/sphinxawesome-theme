@@ -28,11 +28,11 @@ run = "uv run --locked --no-default-groups --group dev --group docs ruff check .
 description = "Run tests with Python 3.15"
 run = "uv run --locked --python 3.15.1 --no-default-groups --group dev --group docs pytest --cov"
 
-[tasks."test-3.10"]
-description = "Run tests with Python 3.10 in an isolated environment"
-run = "uv run --locked --isolated --python 3.10.21 --no-default-groups --group dev --group docs pytest --cov"
+[tasks."test-3.11"]
+description = "Run tests with Python 3.11 in an isolated environment"
+run = "uv run --locked --isolated --python 3.11 --no-default-groups --group dev --group docs pytest --cov"
 
-[tasks."test-3.14"]
+[tasks."test-3.15"]
 description = "Run tests with Python 3.15"
 run = "uv run --locked --python 3.15.1 --no-default-groups --group dev --group docs pytest --cov"
 
