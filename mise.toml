@@ -18,11 +18,11 @@ run = "uv run --locked --no-default-groups --group dev --group docs ruff check .
 
 [tasks.typecheck]
 description = "Type-check Python code"
-run = "uv run --locked --no-default-groups --group dev --group docs ty check"
+run = "uv run --locked --no-default-groups --group dev --group docs --group browser ty check"
 
 [tasks.quality]
 description = "Run linting and type checking"
-run = "uv run --locked --no-default-groups --group dev --group docs ruff check . && uv run --locked --no-default-groups --group dev --group docs ty check"
+run = "uv run --locked --no-default-groups --group dev --group docs ruff check . && uv run --locked --no-default-groups --group dev --group docs --group browser ty check"
 
 [tasks.test]
 description = "Run tests with Python 3.15"

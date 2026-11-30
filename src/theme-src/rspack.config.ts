@@ -1,7 +1,5 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import rspack from "@rspack/core";
-import RemoveEmptyScriptsPlugin from "webpack-remove-empty-scripts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -23,22 +21,13 @@ export default {
 		filename: "[name].js",
 		clean: true,
 	},
-	plugins: [
-		new rspack.CssExtractRspackPlugin({
-			filename: "[name].css",
-		}),
-		new RemoveEmptyScriptsPlugin(),
-	],
+	experiments: { css: true },
 	module: {
 		rules: [
 			{
 				test: /\.css$/,
-				use: [
-					rspack.CssExtractRspackPlugin.loader,
-					{ loader: "css-loader", options: { importLoaders: 1 } },
-					"postcss-loader",
-				],
-				type: "javascript/auto",
+				use: ["postcss-loader"],
+				type: "css/auto",
 			},
 			{
 				test: /\.(woff|woff2|eot|ttf|otf)$/,
