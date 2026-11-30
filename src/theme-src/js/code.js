@@ -1,5 +1,3 @@
-import ClipboardJS from "clipboard";
-
 const copyIcon =
 	'<svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 96 960 960" fill="currentColor" stroke="none" class="copy-icon h-[14px] w-[14px] transition-all transform scale-100 absolute"><path d="M200 976q-33 0-56.5-23.5T120 896V376q0-17 11.5-28.5T160 336q17 0 28.5 11.5T200 376v520h400q17 0 28.5 11.5T640 936q0 17-11.5 28.5T600 976H200Zm160-160q-33 0-56.5-23.5T280 736V256q0-33 23.5-56.5T360 176h360q33 0 56.5 23.5T800 256v480q0 33-23.5 56.5T720 816H360Zm0-80h360V256H360v480Zm0 0V256v480Z"/></svg>';
 const successIcon =
@@ -37,16 +35,19 @@ export function addCodeButtons() {
 		}
 	});
 
-	const clipboard = new ClipboardJS("button.copy", {
-		target: (trigger) => {
-			return (
-				trigger.previousElementSibling ??
-				trigger.parentElement.querySelector("code")
-			);
-		},
-	});
+	document.addEventListener("click", async (event) => {
+		const trigger = event.target.closest("button.copy");
+		if (!trigger) {
+			return;
+		}
 
-	clipboard.on("success", ({ trigger }) => {
+		const target =
+			trigger.previousElementSibling ??
+			trigger.parentElement.querySelector("code");
+		if (!target || !(await copyText(target))) {
+			return;
+		}
+
 		const tooltip = trigger.getAttribute("data-tooltip");
 		const copyIcon = trigger.querySelector(".copy-icon");
 		const successIcon = trigger.querySelector(".copy-success-icon");
@@ -58,6 +59,37 @@ export function addCodeButtons() {
 			trigger.setAttribute("data-tooltip", tooltip);
 		}, 2000);
 	});
+}
+
+/**
+ * Copy an element's text. Uses the async Clipboard API and falls back to
+ * `execCommand("copy")` where it is unavailable (insecure contexts such as
+ * `file://` or plain HTTP) or rejected.
+ */
+async function copyText(element) {
+	const text = element.textContent;
+	if (window.isSecureContext && navigator.clipboard?.writeText) {
+		try {
+			await navigator.clipboard.writeText(text);
+			return true;
+		} catch {
+			// Fall through to the legacy path.
+		}
+	}
+
+	const textarea = document.createElement("textarea");
+	textarea.value = text;
+	textarea.setAttribute("readonly", "");
+	textarea.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+	document.body.appendChild(textarea);
+	textarea.select();
+	try {
+		return document.execCommand("copy");
+	} catch {
+		return false;
+	} finally {
+		textarea.remove();
+	}
 }
 
 function swapIcons(first, second) {
