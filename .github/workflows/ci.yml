@@ -76,11 +76,11 @@ jobs:
           DOCSEARCH_APP_ID: ${{ vars.DOCSEARCH_APP_ID }}
           DOCSEARCH_API_KEY: ${{ vars.DOCSEARCH_API_KEY }}
           DOCSEARCH_INDEX_NAME: ${{ vars.DOCSEARCH_INDEX_NAME }}
-      - name: Test Pygments styles on Sphinx 7.1
+      - name: Test Pygments styles on Sphinx 8.2
         if: matrix.python-version == '3.11'
         run: >-
           uv run --no-project --python ${{ matrix.python-version }}
-          --with 'sphinx==7.1.0' --with pytest --with-editable .
+          --with 'sphinx==8.2.0' --with pytest --with-editable .
           pytest -q tests/test_pygments_styles.py
   browser:
     name: Run browser tests
