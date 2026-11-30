@@ -7,6 +7,7 @@ Breaking changes
 ~~~~~~~~~~~~~~~~
 
 - Python >= 3.11 is now required.
+- Sphinx >= 8.2 is now required.
 - Alpine.js is no longer bundled.
   Custom templates that use Alpine attributes (such as ``x-data`` or ``@click``) no longer work.
 
