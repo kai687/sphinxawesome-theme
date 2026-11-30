@@ -51,10 +51,7 @@ class AwesomeHTMLBuilder(StandaloneHTMLBuilder):
             style = self.config.pygments_style
         elif self.theme:
             # From the ``pygments_style`` theme setting
-            try:
-                style = self.theme.pygments_style_default or "none"
-            except AttributeError:
-                style = self.theme.get_config("theme", "pygments_style", "none")
+            style = self.theme.pygments_style_default or "none"
         else:
             style = "sphinx"
 
@@ -64,10 +61,7 @@ class AwesomeHTMLBuilder(StandaloneHTMLBuilder):
         if self.config.pygments_style_dark is not None:
             dark_style = self.config.pygments_style_dark
         elif self.theme:
-            try:
-                dark_style = self.theme.pygments_style_dark
-            except AttributeError:
-                dark_style = self.theme.get_config("theme", "pygments_dark_style", None)
+            dark_style = self.theme.pygments_style_dark
         else:
             dark_style = None
 

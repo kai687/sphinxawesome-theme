@@ -1,9 +1,9 @@
 [project]
 name = "sphinxawesome-theme"
-version = "6.0.6"
+version = "7.0.0"
 description = "An awesome theme for the Sphinx documentation generator"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "Kai Welke", email = "kai687@pm.me" }]
 classifiers = [
   "Framework :: Sphinx",
@@ -11,7 +11,6 @@ classifiers = [
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -23,7 +22,7 @@ classifiers = [
 ]
 dependencies = [
   "beautifulsoup4>=4.9.1,<5",
-  "sphinx>7,<10",
+  "sphinx>=8.2,<10",
 ]
 
 [project.urls]

@@ -1,0 +1,26 @@
+Version 7.0
+-----------
+
+Version 7.0 drops support for Python 3.10, which reached end of life in October 2026, and replaces Alpine.js with vanilla JavaScript.
+
+Breaking changes
+~~~~~~~~~~~~~~~~
+
+- Python >= 3.11 is now required.
+- Sphinx >= 8.2 is now required.
+- Alpine.js is no longer bundled.
+  Custom templates that use Alpine attributes (such as ``x-data`` or ``@click``) no longer work.
+
+Features
+~~~~~~~~
+
+- Support for Python 3.15.
+- Replaced Alpine.js with vanilla JavaScript for the theme toggle, mobile drawer, collapsible navigation, permalink copy, scroll-to-top button, and the :kbd:`Cmd+K` search shortcut.
+- The initial navigation state is now rendered at build time.
+
+Maintenance
+~~~~~~~~~~~
+
+- Added browser tests for each interaction.
+- Updated developer tooling.
+
