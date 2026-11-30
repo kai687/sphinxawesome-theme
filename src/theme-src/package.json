@@ -20,11 +20,9 @@
 		"@rspack/cli": "^2.3.4",
 		"@rspack/core": "^2.3.4",
 		"@tailwindcss/postcss": "^4.3.5",
-		"css-loader": "^7.1.5",
 		"cssnano": "^9.9.0",
 		"postcss": "^8.5.34",
 		"postcss-loader": "^8.2.2",
-		"tailwindcss": "^4.3.5",
-		"webpack-remove-empty-scripts": "^1.1.1"
+		"tailwindcss": "^4.3.5"
 	}
 }
